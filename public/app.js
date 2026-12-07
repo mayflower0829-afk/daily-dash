@@ -1,12 +1,9 @@
-/* 每日 Dash · DailyDash — 大学生的睁眼第一页
-   数据：自部署 60s API（vikiboss/60s，MIT）+ Open-Meteo（免费无密钥天气）
-   倒计时目标日期存于 localStorage。 */
+/* 每日 Dash · DailyDash
+   数据：自部署 60s API（vikiboss/60s，MIT）+ Open-Meteo（免费无密钥天气） */
 
 const API = "https://daily-api-335904-13-1501559031.sh.run.tcloudbase.com";
-const CD_KEY = "dailyDash.examDate";
 let curDate = null;
 const CITY_KEY = "dailyDash.city";
-const DEFAULT_EXAM = "2027-12-25";
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => (
@@ -27,16 +24,7 @@ async function getJSON(url) {
   return r.json();
 }
 
-// ---------- 倒计时 ----------
-function examDate() {
-  return localStorage.getItem(CD_KEY) || DEFAULT_EXAM;
-}
-function renderCountdown() {
-  const target = new Date(examDate() + "T00:00:00");
-  const now = new Date(todayStr() + "T00:00:00");
-  const days = Math.round((target - now) / 86400000);
-  $("cdNum").textContent = days >= 0 ? days : "已开考";
-}
+// ---------- 日期 ----------
 function todayStr() {
   const d = new Date();
   const p = (x) => String(x).padStart(2, "0");
@@ -148,7 +136,6 @@ function watchDayRollover() {
 
 // ---------- 初始化 ----------
 function init() {
-  renderCountdown();
   loadNews();
   // 热榜 chips
   const chips = $("hotChips");
@@ -171,16 +158,6 @@ function init() {
   loadQuote();
   $("quoteRefresh").addEventListener("click", loadQuote);
   watchDayRollover();
-  // 倒计时弹层
-  const dlg = $("cdDialog");
-  $("cdBox").addEventListener("click", () => {
-    $("cdDateInput").value = examDate();
-    dlg.showModal();
-  });
-  $("cdSave").addEventListener("click", () => {
-    const v = $("cdDateInput").value;
-    if (v) { localStorage.setItem(CD_KEY, v); renderCountdown(); toast("目标日期已保存：" + v); }
-  });
 }
 
 init();
