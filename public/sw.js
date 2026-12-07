@@ -1,9 +1,9 @@
 /* 每日 Dash Service Worker
    壳缓存：HTML/CSS/JS 离线可用；
    数据策略：网络优先 + 缓存兜底（断网/接口失败时展示上一次成功的数据）。 */
-const CACHE = "dailydash-v3";
+const CACHE = "dailydash-v4";
 const SHELL = [
-  "./", "./index.html", "./style.css", "./app.js?v=3",
+  "./", "./index.html", "./style.css", "./app.js?v=4",
   "./manifest.json", "./icon.svg",
 ];
 
